@@ -1,28 +1,26 @@
 import { Project } from './types';
-import surchiLogo from './assets/images/surchi_logo_1784587802150.jpg';
-import bushguyLogo from './assets/images/bushguy_logo_1784587816344.jpg';
 
-export const FOUNDER_INFO = {
-  name: "Andrew Ifeanyichukwu",
-  title: "Founder & CEO",
-  avatarUrl: "https://raw.githubusercontent.com/Ifeanyichukwu-N/Ifeanyichukwu-N/refs/heads/main/ifeanyichukwu%20.png",
-  bio: "Andrew Ifeanyichukwu is a Nigerian entrepreneur and Web3 founder focused on building intelligent blockchain infrastructure. He is the Founder & CEO of SURCHI, an AI-powered multi-chain DeFi intelligence platform designed to simplify crypto analytics, security, and on-chain decision-making. He also founded BUSHGUY, a Solana community-driven meme token that blends strong branding with long-term ecosystem development. His vision is to create products that make decentralized finance more accessible, transparent, and intelligent.",
-  signatureQuote: "Empowering decentralized users through intelligent infrastructure, robust community cohesion, and raw strategic execution.",
+export const STUDIO_INFO = {
+  name: "IFY LAB",
+  logoUrl: "https://raw.githubusercontent.com/Ifeanyichukwu-N/Lab/refs/heads/main/public/Logolab.png",
+  title: "Creative Technology & Innovation Studio",
+  bio: "IFY LAB is a creative technology and innovation studio focused on building intelligent decentralized infrastructure, digital product engineering, and high-performance web systems. The studio operates at the nexus of artificial intelligence, scalable distributed software, and community-centric digital ecosystems.",
+  signatureQuote: "Empowering decentralized users through intelligent infrastructure, robust digital architecture, and precise engineering execution.",
   location: "Lagos, Nigeria",
   leadershipPillars: [
     {
       title: "Intelligent Automation",
-      description: "Leveraging state-of-the-art AI agents to abstract blockchain complexities and deliver actionable multi-chain analytics.",
+      description: "Leveraging state-of-the-art AI systems and agent models to abstract complexity and deliver actionable multi-chain analytics.",
       metric: "01"
     },
     {
       title: "Community-Driven Synergy",
-      description: "Cultivating organic, highly engaged global ecosystems that blend unique cultural narratives with durable project utilities.",
+      description: "Cultivating organic, highly engaged global ecosystems that blend unique digital narratives with durable product utilities.",
       metric: "02"
     },
     {
-      title: "Multi-Chain Vision",
-      description: "Pioneering seamless analytical pipelines across major L1 and L2 blockchains, unlocking deep insights in real time.",
+      title: "Distributed Systems Architecture",
+      description: "Pioneering seamless analytical pipelines and resilient software layers across modern distributed protocols.",
       metric: "03"
     }
   ]
@@ -30,38 +28,38 @@ export const FOUNDER_INFO = {
 
 export const PROJECTS: Project[] = [
   {
-    id: "surchi",
-    name: "SURCHI",
-    website: "https://www.surchi.xyz",
-    logoUrl: surchiLogo,
-    description: "SURCHI is an AI-powered multi-chain DeFi intelligence platform that delivers real-time market analytics, token discovery, wallet intelligence, and security insights across major blockchain ecosystems. The platform is built to simplify decentralized finance through intelligent automation, live data, and professional-grade analytics.",
-    tags: ["DeFi", "AI Analytics", "Multi-Chain", "Intelligence"],
+    id: "data-intel",
+    name: "Intelligent Data Engine",
+    website: "https://ifylab.xyz",
+    logoUrl: "",
+    description: "An intelligent multi-chain analytics and automated intelligence framework that delivers real-time market data, contract telemetry, and security insights across distributed blockchain architectures.",
+    tags: ["AI Analytics", "Multi-Chain", "Distributed Systems", "Infrastructure"],
     metrics: [
       { label: "Platform Focus", value: "Multi-Chain AI Intelligence" },
-      { label: "Target Audience", value: "DeFi Traders & Analysts" },
-      { label: "Core Security", value: "Real-time Audits & Wallet Intel" }
+      { label: "Target Domain", value: "Real-time Telemetry & Data Forensics" },
+      { label: "Core Security", value: "Automated Audits & Threat Scanning" }
     ],
     fullDetails: [
-      "Real-time wallet tracking and smart money telemetry across Ethereum, Solana, and EVM chains.",
-      "Automated smart contract security scanning and threat level detection.",
-      "AI-driven token discovery engine mapping high-volume on-chain activity."
+      "Real-time telemetry and state tracking across distributed networks.",
+      "Automated security scanning and threat level detection pipelines.",
+      "AI-driven discovery engine mapping high-volume on-chain activity."
     ]
   },
   {
-    id: "bushguy",
-    name: "BUSHGUY",
-    website: "https://bushguy.xyz",
-    logoUrl: bushguyLogo,
-    description: "BUSHGUY is a Solana-based community meme token inspired by the spirit of resilience, adventure, and wilderness culture. More than a meme coin, it aims to build a recognizable brand supported by an engaged community and future ecosystem utilities.",
-    tags: ["Solana", "Community", "Brand Development", "Meme Ecosystem"],
+    id: "product-lab",
+    name: "Decentralized Product Lab",
+    website: "https://ifylab.xyz",
+    logoUrl: "",
+    description: "A high-performance product and community development sandbox exploring digital brand narratives, interactive interfaces, and scalable on-chain utilities.",
+    tags: ["Product Engineering", "Community", "Scalable Systems", "Digital Narrative"],
     metrics: [
-      { label: "Ecosystem", value: "Solana Network" },
-      { label: "Core Ethos", value: "Resilience & Wilderness Culture" },
+      { label: "Ecosystem", value: "Distributed Networks & Modern Web" },
+      { label: "Core Focus", value: "User Experience & Scalability" },
       { label: "Community", value: "Hyper-Engaged Organic Growth" }
     ],
     fullDetails: [
-      "Built on top of Solana's high-speed, low-cost decentralized architecture.",
-      "Centered on organic brand development and high-retention meme culture storytelling.",
+      "Built on top of high-speed, low-cost decentralized architecture.",
+      "Centered on organic brand development and high-retention digital storytelling.",
       "Staged roadmaps targeting immersive interactive initiatives and long-term utility pipelines."
     ]
   }

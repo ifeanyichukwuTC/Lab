@@ -1,6 +1,6 @@
 import { useState, FormEvent } from 'react';
 import { PROJECTS } from '../data';
-import { ExternalLink, Mail, Send, Globe, MapPin, Building, ShieldCheck, X } from 'lucide-react';
+import { ExternalLink, Mail, Send, Globe, MapPin, Building, ShieldCheck, X, Cpu, Boxes } from 'lucide-react';
 import { ContactFormData } from '../types';
 
 export default function Contact() {
@@ -73,27 +73,27 @@ export default function Contact() {
       {/* Section Header */}
       <div className="mb-10 sm:mb-12 md:mb-16 space-y-3 min-w-0">
         <span className="text-[11px] font-mono font-bold tracking-widest text-gold-400 uppercase">
-          EXECUTIVE INQUIRIES
+          STUDIO INQUIRIES
         </span>
         <h2 className="font-display font-light text-2xl xs:text-3xl sm:text-4xl text-white leading-tight break-words">
-          Connect With Our <span className="font-bold font-display gold-gradient-text">Office</span>
+          Connect With Our <span className="font-bold font-display gold-gradient-text">Studio</span>
         </h2>
         <p className="text-gray-400 text-xs sm:text-sm max-w-xl font-light leading-relaxed">
-          For strategic partnerships, corporate queries, or ecosystem collaboration, please visit the official channels or initiate an executive draft below.
+          For strategic partnerships, corporate queries, or ecosystem collaboration, please visit the official channels or initiate an inquiry draft below.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
-        {/* Left Side: Ecosystem Links Only (No emails or socials) */}
+        {/* Left Side: Ecosystem Links Only */}
         <div className="lg:col-span-5 space-y-8">
           
           <div className="bg-[#0C0D11]/60 border border-neutral-900 rounded-2xl p-5 sm:p-8 space-y-6 gold-border-glow">
             <div className="space-y-2">
               <span className="text-[10px] font-mono tracking-widest text-gold-400 uppercase font-semibold">
-                OFFICIAL ECOSYSTEM CHANNELS
+                OFFICIAL STUDIO CHANNELS
               </span>
-              <h3 className="font-display font-bold text-lg text-white">Ecosystem Portals</h3>
+              <h3 className="font-display font-bold text-lg text-white">Initiative Portals</h3>
               <p className="text-xs text-gray-400 leading-relaxed font-light">
                 To guarantee secure, real-time responses and prevent impersonation, direct all core project-related queries and partnerships to our official web products:
               </p>
@@ -110,17 +110,16 @@ export default function Contact() {
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg overflow-hidden border border-neutral-800 shrink-0">
-                        <img
-                          src={project.logoUrl}
-                          alt={project.name}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover"
-                        />
+                      <div className="w-10 h-10 rounded-lg overflow-hidden border border-neutral-800 shrink-0 bg-neutral-900 flex items-center justify-center text-gold-400">
+                        {project.id === 'data-intel' ? (
+                          <Cpu className="w-5 h-5 text-gold-400" />
+                        ) : (
+                          <Boxes className="w-5 h-5 text-emerald-400" />
+                        )}
                       </div>
                       <div>
                         <h4 className="font-display font-semibold text-xs sm:text-sm text-white group-hover:text-gold-300 transition-colors">
-                          {project.name} Official Portal
+                          {project.name}
                         </h4>
                         <p className="text-[10px] font-mono text-gray-500 mt-0.5">{project.website.replace('https://', '')}</p>
                       </div>
@@ -148,13 +147,13 @@ export default function Contact() {
 
         </div>
 
-        {/* Right Side: Clean Executive-Style Presentation Form */}
+        {/* Right Side: Clean Studio Presentation Form */}
         <div className="lg:col-span-7">
           <div className="bg-[#0C0D11]/60 border border-neutral-900 rounded-2xl p-5 sm:p-8 lg:p-10 space-y-6 gold-border-glow">
             
             <div className="space-y-1">
               <h3 className="font-display font-semibold text-white text-lg">Inquiry Draft</h3>
-              <p className="text-xs text-gray-400 font-light">Prepare a secure presentation message for the CEO's office review.</p>
+              <p className="text-xs text-gray-400 font-light">Prepare a secure presentation message for the IFY LAB team review.</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 pt-2">
@@ -167,7 +166,7 @@ export default function Contact() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Executive Director"
+                    placeholder="e.g. Director of Technology"
                     className="w-full bg-neutral-950 border border-neutral-900 focus:border-gold-500/50 text-white rounded p-3 text-xs focus:outline-none transition-colors"
                   />
                 </div>
@@ -218,7 +217,7 @@ export default function Contact() {
                   required
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  placeholder="e.g. Strategic Multi-Chain Analytics Integration"
+                  placeholder="e.g. Strategic Technology & Analytics Integration"
                   className="w-full bg-neutral-950 border border-neutral-900 focus:border-gold-500/50 text-white rounded p-3 text-xs focus:outline-none transition-colors"
                 />
               </div>
@@ -231,7 +230,7 @@ export default function Contact() {
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Draft your proposal, security request, or strategic integration outline..."
+                  placeholder="Draft your proposal, security inquiry, or strategic integration outline..."
                   className="w-full bg-neutral-950 border border-neutral-900 focus:border-gold-500/50 text-white rounded p-3 text-xs focus:outline-none transition-colors resize-none"
                 />
               </div>
@@ -298,27 +297,8 @@ export default function Contact() {
                 Thank you! Your message has been sent successfully.
               </p>
               <p className="text-xs text-gray-400 leading-relaxed font-light pt-1">
-                Your inquiry has been routed to the office via <strong className="text-white font-medium">support@ifylab.xyz</strong>.
+                Your inquiry has been routed to the studio team via <strong className="text-white font-medium">support@ifylab.xyz</strong>.
               </p>
-            </div>
-
-            <div className="space-y-2 pt-2">
-              <a
-                href="https://www.surchi.xyz"
-                target="_blank"
-                rel="noreferrer"
-                className="block text-center py-2.5 bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 hover:border-gold-400 text-xs font-mono font-medium tracking-wider text-white rounded transition-all"
-              >
-                SURCHI (www.surchi.xyz)
-              </a>
-              <a
-                href="https://bushguy.xyz"
-                target="_blank"
-                rel="noreferrer"
-                className="block text-center py-2.5 bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 hover:border-gold-400 text-xs font-mono font-medium tracking-wider text-white rounded transition-all"
-              >
-                BUSHGUY (bushguy.xyz)
-              </a>
             </div>
 
             <button

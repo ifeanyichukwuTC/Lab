@@ -1,5 +1,5 @@
 import { TabId } from '../types';
-import { PROJECTS } from '../data';
+import { PROJECTS, STUDIO_INFO } from '../data';
 import { ArrowUp, Globe } from 'lucide-react';
 
 interface FooterProps {
@@ -16,16 +16,26 @@ export default function Footer({ setActiveTab }: FooterProps) {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 min-w-0">
         
         {/* Brand Block */}
-        <div className="flex flex-col items-center md:items-start text-center md:text-left">
-          <span 
-            onClick={() => setActiveTab('overview')}
-            className="font-display font-bold text-base tracking-wider text-white hover:text-gold-300 transition-colors uppercase cursor-pointer"
-          >
-            Andrew Ifeanyichukwu
-          </span>
-          <span className="text-[9px] tracking-[0.25em] font-mono text-gold-500 uppercase mt-1">
-            Founder & CEO, SURCHI & BUSHGUY
-          </span>
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-neutral-950 border border-neutral-800 p-1 flex items-center justify-center shrink-0">
+            <img
+              src={STUDIO_INFO.logoUrl}
+              alt="IFY LAB"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-contain rounded-full"
+            />
+          </div>
+          <div className="flex flex-col items-center md:items-start text-center md:text-left">
+            <span 
+              onClick={() => setActiveTab('overview')}
+              className="font-display font-bold text-base tracking-wider text-white hover:text-gold-300 transition-colors uppercase cursor-pointer"
+            >
+              IFY LAB
+            </span>
+            <span className="text-[9px] tracking-[0.25em] font-mono text-gold-500 uppercase mt-0.5">
+              Creative Technology & Innovation Studio
+            </span>
+          </div>
         </div>
 
         {/* Minimal Portals (Ecosystem Portal Links Only) */}

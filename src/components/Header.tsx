@@ -1,4 +1,5 @@
 import { TabId, TabItem } from '../types';
+import { STUDIO_INFO } from '../data';
 import { Menu, X, Globe } from 'lucide-react';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -21,18 +22,28 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
   return (
     <header id="app-header" className="sticky top-0 z-50 bg-[#0B0C10]/80 backdrop-blur-md border-b border-neutral-900/50 w-full max-w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between min-w-0">
-        {/* Brand Wordmark */}
+        {/* Brand Wordmark & Logo */}
         <div 
           id="brand-logo"
-          className="cursor-pointer flex flex-col justify-center min-w-0 pr-2"
+          className="cursor-pointer flex items-center gap-2.5 sm:gap-3 min-w-0 pr-2 group"
           onClick={() => { setActiveTab('overview'); setMobileMenuOpen(false); }}
         >
-          <span className="font-display font-bold text-sm sm:text-base md:text-lg tracking-wider text-white hover:text-gold-300 transition-colors uppercase whitespace-nowrap overflow-hidden text-ellipsis">
-            ANDREW I.
-          </span>
-          <span className="text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.3em] font-mono text-gold-400 font-semibold uppercase mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">
-            Founder & CEO
-          </span>
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden bg-neutral-950 border border-neutral-800 p-1 flex items-center justify-center shrink-0 group-hover:border-gold-400 transition-colors shadow-sm">
+            <img
+              src={STUDIO_INFO.logoUrl}
+              alt="IFY LAB"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-contain rounded-full"
+            />
+          </div>
+          <div className="flex flex-col justify-center min-w-0">
+            <span className="font-display font-bold text-sm sm:text-base md:text-lg tracking-wider text-white group-hover:text-gold-300 transition-colors uppercase whitespace-nowrap overflow-hidden text-ellipsis">
+              IFY LAB
+            </span>
+            <span className="text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.3em] font-mono text-gold-400 font-semibold uppercase mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">
+              Technology & Innovation Studio
+            </span>
+          </div>
         </div>
 
         {/* Desktop Navigation */}

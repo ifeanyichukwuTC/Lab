@@ -1,5 +1,5 @@
 import { PROJECTS } from '../data';
-import { ExternalLink, CheckCircle2, TrendingUp, Layers, Flame, Globe } from 'lucide-react';
+import { ExternalLink, CheckCircle2, TrendingUp, Layers, Flame, Globe, Cpu, Boxes } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export default function Projects() {
@@ -9,20 +9,19 @@ export default function Projects() {
       {/* Section Title */}
       <div className="mb-10 sm:mb-12 md:mb-16 space-y-3 min-w-0">
         <span className="text-[11px] font-mono font-bold tracking-widest text-gold-400 uppercase">
-          FOUNDED INITIATIVES
+          STUDIO INITIATIVES
         </span>
         <h2 className="font-display font-light text-2xl xs:text-3xl sm:text-4xl text-white leading-tight break-words">
-          Active Ecosystem <span className="font-bold font-display gold-gradient-text">Portfolio</span>
+          Active Project <span className="font-bold font-display gold-gradient-text">Portfolio</span>
         </h2>
         <p className="text-gray-400 text-xs sm:text-sm max-w-xl font-light leading-relaxed">
-          Pioneering Web3 architecture through intelligence-driven DeFi automation and organic, highly cohesive communities on Solana.
+          Engineering next-generation digital architecture through intelligent automation, resilient systems, and interactive digital products.
         </p>
       </div>
 
       {/* Grid of Projects */}
       <div className="space-y-12 lg:space-y-16">
         {PROJECTS.map((project, index) => {
-          const isEven = index % 2 === 0;
           return (
             <motion.div
               key={project.id}
@@ -36,21 +35,20 @@ export default function Projects() {
               
               {/* Left Column: Visual Emblem Badge */}
               <div className="w-full lg:w-[280px] shrink-0 flex flex-col items-center lg:items-start text-center lg:text-left gap-4">
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-neutral-800 p-1 bg-neutral-950/80">
-                  <img
-                    src={project.logoUrl}
-                    alt={`${project.name} Logo`}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover rounded-xl"
-                  />
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-neutral-800 p-3 bg-neutral-950/80 flex items-center justify-center text-gold-400 shadow-inner">
+                  {project.id === 'data-intel' ? (
+                    <Cpu className="w-12 h-12 text-gold-400" />
+                  ) : (
+                    <Boxes className="w-12 h-12 text-emerald-400" />
+                  )}
                 </div>
                 <div>
                   <h3 className="font-display font-bold text-xl text-white flex items-center justify-center lg:justify-start gap-2.5">
                     {project.name}
-                    {project.id === 'surchi' ? (
-                      <span className="text-[9px] font-mono tracking-widest bg-gold-500/10 text-gold-300 border border-gold-500/20 px-2 py-0.5 rounded uppercase">DeFi</span>
+                    {project.id === 'data-intel' ? (
+                      <span className="text-[9px] font-mono tracking-widest bg-gold-500/10 text-gold-300 border border-gold-500/20 px-2 py-0.5 rounded uppercase">AI CORE</span>
                     ) : (
-                      <span className="text-[9px] font-mono tracking-widest bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2 py-0.5 rounded uppercase">SOLANA</span>
+                      <span className="text-[9px] font-mono tracking-widest bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-2 py-0.5 rounded uppercase">STUDIO LAB</span>
                     )}
                   </h3>
                   <p className="text-xs font-mono text-gray-500 mt-1">{project.website.replace('https://', '')}</p>
@@ -62,7 +60,7 @@ export default function Projects() {
                   rel="noreferrer"
                   className="mt-2 inline-flex items-center gap-2 text-xs font-mono font-medium tracking-widest text-gold-300 hover:text-white border-b border-gold-500/20 hover:border-white pb-1 transition-all duration-300"
                 >
-                  VISIT WEBSITE <ExternalLink className="w-3.5 h-3.5" />
+                  STUDIO PORTAL <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
 
@@ -89,7 +87,7 @@ export default function Projects() {
                 {/* Functional Highlights List */}
                 {project.fullDetails && (
                   <div className="space-y-3">
-                    <h4 className="text-xs font-mono tracking-widest text-gold-400 uppercase font-semibold">ECOSYSTEM ACHIEVEMENTS & FOCUS</h4>
+                    <h4 className="text-xs font-mono tracking-widest text-gold-400 uppercase font-semibold">STUDIO FOCUS & ACHIEVEMENTS</h4>
                     <ul className="space-y-2.5">
                       {project.fullDetails.map((detail, dIdx) => (
                         <li key={dIdx} className="flex items-start gap-3 text-xs sm:text-sm text-gray-400 leading-relaxed font-light">
@@ -125,10 +123,10 @@ export default function Projects() {
         <Globe className="w-8 h-8 text-gold-400 mx-auto" />
         <h3 className="font-display font-semibold text-lg text-white">Consolidating Utility & Narratives</h3>
         <p className="text-xs sm:text-sm text-gray-400 leading-relaxed font-light">
-          "The modern digital economy thrives on two vectors: high-conviction communities and ironclad analytical infrastructure. Through SURCHI and BUSHGUY, we are building both columns on top of decentralized protocols."
+          "The modern digital economy thrives on two vectors: resilient user communities and ironclad analytical infrastructure. At IFY LAB, we build at the intersection of both."
         </p>
         <span className="inline-block text-[10px] font-mono tracking-widest text-gold-400 font-semibold uppercase">
-          — Andrew Ifeanyichukwu, Founder & CEO
+          — IFY LAB Studio Ethos
         </span>
       </div>
 
