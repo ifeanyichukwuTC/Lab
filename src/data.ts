@@ -8,8 +8,8 @@ export const PERSONAL_IDENTITY = {
     "I'm an individual driven by curiosity, ambition, and a desire to explore new possibilities. I believe in continuous learning, independent thinking, and creating a meaningful future.",
   contactEmail: 'Support@ifylab.xyz',
   contactPhone: '+2347079052105',
-  portraitPath: '/assets/aistudio/file_000000006bf08210ae20903613bf71d0_24f6c016.png',
-  portraitAlt: 'Portrait of Ifeanyichukwu TC in a tailored black suit',
+  portraitPath: '/assets/aistudio/lab_d54d6cbf.png',
+  portraitAlt: 'Portrait of Ifeanyichukwu TC seated in a tailored black suit in a warm gold-lit studio',
   visionPortraitPath: '/assets/aistudio/ify_601ae236.jpeg',
 };
 

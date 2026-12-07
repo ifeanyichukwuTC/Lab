@@ -14,16 +14,20 @@ export default function Hero({ onNavigate }: HeroProps) {
       className="relative bg-[#080807] min-h-[calc(100vh-76px)] flex items-center py-20 sm:py-24 lg:py-28 px-5 sm:px-8 overflow-hidden"
     >
       {/* Background Portrait Layer */}
-      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
-        <img
-          src={PERSONAL_IDENTITY.portraitPath}
-          alt=""
-          className="w-full h-full object-cover object-[center_14%] lg:object-[78%_14%] opacity-75 sm:opacity-80 lg:opacity-90"
-        />
-        {/* Horizontal editorial fade so text on left sits on deep obsidian while portrait remains crisp on right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080807] via-[#080807]/85 to-[#080807]/25 hidden lg:block" />
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+        <div className="relative w-full h-full lg:w-[58%] lg:ml-auto">
+          <img
+            src={PERSONAL_IDENTITY.portraitPath}
+            alt=""
+            className="w-full h-full object-cover object-[center_12%] opacity-80 sm:opacity-85 lg:opacity-95"
+          />
+          {/* Seamless left-edge obsidian fade on desktop so portrait melts into the dark editorial background */}
+          <div className="absolute inset-y-0 left-0 w-48 bg-gradient-to-r from-[#080807] via-[#080807]/75 to-transparent hidden lg:block" />
+        </div>
+        {/* Desktop left-side obsidian gradient for crisp foreground typography */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080807] via-[#080807]/80 to-transparent hidden lg:block" />
         {/* Mobile & tablet contrast overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/78 to-[#080807]/45 lg:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/72 to-[#080807]/35 lg:hidden" />
         {/* Top & bottom obsidian edge vignettes */}
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#080807]/80 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#080807] to-transparent" />
