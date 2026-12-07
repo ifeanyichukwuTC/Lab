@@ -11,7 +11,7 @@ export default function Hero({ onNavigate }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative bg-[#080807] min-h-[calc(100vh-76px)] flex items-center py-20 sm:py-24 lg:py-28 px-5 sm:px-8 overflow-hidden"
+      className="relative bg-[#080807] min-h-[82vh] sm:min-h-[calc(100vh-76px)] flex items-end sm:items-center pt-56 pb-16 sm:py-24 lg:py-28 px-5 sm:px-8 overflow-hidden"
     >
       {/* Background Portrait Layer */}
       <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
@@ -27,9 +27,9 @@ export default function Hero({ onNavigate }: HeroProps) {
         {/* Desktop left-side obsidian gradient for crisp foreground typography */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#080807] via-[#080807]/80 to-transparent hidden lg:block" />
         {/* Mobile & tablet contrast overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/72 to-[#080807]/35 lg:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/75 to-[#080807]/25 lg:hidden" />
         {/* Top & bottom obsidian edge vignettes */}
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#080807]/80 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#080807]/75 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#080807] to-transparent" />
       </div>
 
@@ -39,33 +39,18 @@ export default function Hero({ onNavigate }: HeroProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-xl lg:max-w-[600px] space-y-6 sm:space-y-8"
+          className="max-w-xl lg:max-w-[580px] space-y-6 sm:space-y-7"
         >
-          <p className="text-[11px] sm:text-xs font-medium tracking-[0.26em] text-[#D4AF70] uppercase">
-            {PERSONAL_IDENTITY.heroLabel}
-          </p>
-
-          <div className="space-y-4 sm:space-y-5">
-            <h1 className="font-display font-normal text-[2.85rem] sm:text-[4.25rem] lg:text-[4.9rem] xl:text-[5.5rem] text-[#F3EBDD] leading-[0.98] tracking-[-0.02em]">
-              IFEANYICHUKWU
-              <span className="block italic font-normal text-[#D4AF70] mt-1">
-                TC.
-              </span>
-            </h1>
-
-            <div className="w-16 h-px bg-[#B58A45]/80" aria-hidden="true" />
-
-            <p className="font-display italic font-normal text-[1.4rem] sm:text-[1.75rem] lg:text-[1.95rem] text-[#E8D4AA] leading-[1.3]">
-              {PERSONAL_IDENTITY.tagline}
-            </p>
-          </div>
+          <h1 className="font-display italic font-normal text-[2.15rem] sm:text-[2.85rem] lg:text-[3.35rem] text-[#E8D4AA] leading-[1.18] tracking-[-0.01em]">
+            {PERSONAL_IDENTITY.tagline}
+          </h1>
 
           <p className="text-[15px] sm:text-[17px] text-[#C0B7A8] leading-[1.8] max-w-xl">
             {PERSONAL_IDENTITY.heroIntro}
           </p>
 
           {/* Primary & Secondary Editorial Actions */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
             <button
               type="button"
               onClick={() => onNavigate('about')}

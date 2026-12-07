@@ -2,7 +2,6 @@ import { InterestItem, JournalNote, NavItem, PhilosophyPrinciple } from './types
 
 export const PERSONAL_IDENTITY = {
   wordmark: 'IFEANYICHUKWU TC',
-  heroLabel: 'PERSONAL IDENTITY · 2026',
   tagline: 'A Life of Purpose. A Vision Beyond Limits.',
   heroIntro:
     "I'm an individual driven by curiosity, ambition, and a desire to explore new possibilities. I believe in continuous learning, independent thinking, and creating a meaningful future.",
