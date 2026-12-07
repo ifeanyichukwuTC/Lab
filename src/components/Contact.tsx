@@ -1,7 +1,8 @@
 import { useState, FormEvent } from 'react';
-import { PROJECTS } from '../data';
-import { ExternalLink, Mail, Send, Globe, MapPin, Building, ShieldCheck, X, Cpu, Boxes } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Mail, Send } from 'lucide-react';
+import { CONTACT_SECTION, PERSONAL_IDENTITY } from '../data';
 import { ContactFormData } from '../types';
+import SocialIcons from './SocialIcons';
 
 export default function Contact() {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -10,10 +11,10 @@ export default function Contact() {
     email: '',
     phone: '',
     subject: '',
-    message: ''
+    message: '',
   });
-  const [showToast, setShowToast] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -22,6 +23,7 @@ export default function Contact() {
 
     setIsLoading(true);
     setError(null);
+    setIsSuccess(false);
 
     try {
       const response = await fetch('/api/contact', {
@@ -32,7 +34,7 @@ export default function Contact() {
         body: JSON.stringify(formData),
       });
 
-      let data: any = {};
+      let data: { error?: string } = {};
       const contentType = response.headers.get('content-type');
       if (contentType && contentType.includes('application/json')) {
         data = await response.json();
@@ -42,277 +44,216 @@ export default function Contact() {
       }
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to dispatch your inquiry.');
+        throw new Error(data.error || 'Unable to send your message right now.');
       }
 
-      setShowToast(true);
-    } catch (err: any) {
-      console.error('Submission error:', err);
-      setError(err.message || 'An unexpected error occurred. Please try again.');
+      setIsSuccess(true);
+      setFormData({
+        name: '',
+        company: '',
+        email: '',
+        phone: '',
+        subject: '',
+        message: '',
+      });
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : 'An unexpected error occurred. Please try again.';
+      setError(message);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const closeToast = () => {
-    setShowToast(false);
-    setError(null);
-    setFormData({
-      name: '',
-      company: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
-    });
-  };
-
   return (
-    <section id="contact-section" className="py-10 sm:py-12 md:py-20 px-4 sm:px-6 max-w-7xl mx-auto w-full min-w-0">
-      
-      {/* Section Header */}
-      <div className="mb-10 sm:mb-12 md:mb-16 space-y-3 min-w-0">
-        <span className="text-[11px] font-mono font-bold tracking-widest text-gold-400 uppercase">
-          STUDIO INQUIRIES
-        </span>
-        <h2 className="font-display font-light text-2xl xs:text-3xl sm:text-4xl text-white leading-tight break-words">
-          Connect With Our <span className="font-bold font-display gold-gradient-text">Studio</span>
-        </h2>
-        <p className="text-gray-400 text-xs sm:text-sm max-w-xl font-light leading-relaxed">
-          For strategic partnerships, corporate queries, or ecosystem collaboration, please visit the official channels or initiate an inquiry draft below.
-        </p>
-      </div>
+    <section
+      id="contact"
+      className="py-24 sm:py-32 px-5 sm:px-8 border-t border-[#30271B] bg-[#12110E]"
+    >
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* LEFT COLUMN: Editorial Contact Invitation & Direct Channels */}
+        <div className="lg:col-span-5 space-y-6">
+          <div className="flex items-center gap-3 text-xs tracking-[0.22em] uppercase">
+            <span className="font-medium text-[#D4AF70] tabular-nums">
+              {CONTACT_SECTION.number}
+            </span>
+            <span className="w-6 h-px bg-[#B58A45]/60" aria-hidden="true" />
+            <span className="font-medium text-[#B58A45]">{CONTACT_SECTION.label}</span>
+          </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        
-        {/* Left Side: Ecosystem Links Only */}
-        <div className="lg:col-span-5 space-y-8">
-          
-          <div className="bg-[#0C0D11]/60 border border-neutral-900 rounded-2xl p-5 sm:p-8 space-y-6 gold-border-glow">
-            <div className="space-y-2">
-              <span className="text-[10px] font-mono tracking-widest text-gold-400 uppercase font-semibold">
-                OFFICIAL STUDIO CHANNELS
-              </span>
-              <h3 className="font-display font-bold text-lg text-white">Initiative Portals</h3>
-              <p className="text-xs text-gray-400 leading-relaxed font-light">
-                To guarantee secure, real-time responses and prevent impersonation, direct all core project-related queries and partnerships to our official web products:
-              </p>
-            </div>
+          <h2 className="font-display font-normal text-4xl sm:text-5xl lg:text-[3.5rem] text-[#F3EBDD] leading-[1.08] tracking-[-0.015em]">
+            Let&apos;s <span className="italic text-[#D4AF70]">Connect.</span>
+          </h2>
 
-            <div className="space-y-4 pt-2">
-              {PROJECTS.map((project) => (
+          <p className="text-[15px] sm:text-[17px] text-[#A9A195] leading-[1.8] max-w-md">
+            {CONTACT_SECTION.supporting}
+          </p>
+
+          <div className="pt-2 space-y-6">
+            <div className="border-t border-[#30271B] pt-5 space-y-4">
+              <div className="space-y-1.5">
+                <span className="block text-[11px] font-medium tracking-[0.22em] text-[#B58A45] uppercase">
+                  Direct Email
+                </span>
                 <a
-                  key={project.id}
-                  href={project.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block group bg-neutral-950 border border-neutral-900 p-4 rounded-xl hover:border-gold-500/30 transition-all duration-300"
+                  href={`mailto:${PERSONAL_IDENTITY.contactEmail}`}
+                  className="font-display text-2xl sm:text-[1.75rem] text-[#E8D4AA] hover:text-[#D4AF70] transition-colors inline-block break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF70] rounded-[2px]"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg overflow-hidden border border-neutral-800 shrink-0 bg-neutral-900 flex items-center justify-center text-gold-400">
-                        {project.id === 'data-intel' ? (
-                          <Cpu className="w-5 h-5 text-gold-400" />
-                        ) : (
-                          <Boxes className="w-5 h-5 text-emerald-400" />
-                        )}
-                      </div>
-                      <div>
-                        <h4 className="font-display font-semibold text-xs sm:text-sm text-white group-hover:text-gold-300 transition-colors">
-                          {project.name}
-                        </h4>
-                        <p className="text-[10px] font-mono text-gray-500 mt-0.5">{project.website.replace('https://', '')}</p>
-                      </div>
-                    </div>
-                    <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-gold-400 transition-colors shrink-0" />
-                  </div>
+                  {PERSONAL_IDENTITY.contactEmail}
                 </a>
-              ))}
+              </div>
+
+              <a
+                href={`mailto:${PERSONAL_IDENTITY.contactEmail}`}
+                className="min-h-[48px] px-7 py-3 bg-[#D4AF70] hover:bg-[#E8D4AA] text-[#080807] text-xs font-semibold tracking-[0.14em] uppercase rounded-[2px] inline-flex items-center justify-center gap-2.5 transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8D4AA]"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>Send an Email</span>
+              </a>
+            </div>
+
+            <div className="border-t border-[#30271B] pt-5 space-y-3">
+              <span className="block text-[11px] font-medium tracking-[0.22em] text-[#B58A45] uppercase">
+                Connect & Direct Line
+              </span>
+              <SocialIcons showPhoneNumber />
             </div>
           </div>
-
-          {/* Headquarters Meta Box */}
-          <div className="bg-neutral-950/40 border border-neutral-900/80 rounded-2xl p-5 sm:p-8 space-y-4">
-            <div className="flex items-center gap-3 text-gold-400">
-              <MapPin className="w-4 h-4" />
-              <span className="text-xs font-mono tracking-widest uppercase font-semibold">Location & Presence</span>
-            </div>
-            <div className="space-y-2">
-              <p className="text-xs text-gray-300 font-medium">Lagos, Nigeria</p>
-              <p className="text-xs text-gray-400 leading-relaxed font-light">
-                Operating at the intersection of Sub-Saharan Africa's premier technology core and global blockchain networks.
-              </p>
-            </div>
-          </div>
-
         </div>
 
-        {/* Right Side: Clean Studio Presentation Form */}
+        {/* RIGHT COLUMN: Direct Message Form */}
         <div className="lg:col-span-7">
-          <div className="bg-[#0C0D11]/60 border border-neutral-900 rounded-2xl p-5 sm:p-8 lg:p-10 space-y-6 gold-border-glow">
-            
-            <div className="space-y-1">
-              <h3 className="font-display font-semibold text-white text-lg">Inquiry Draft</h3>
-              <p className="text-xs text-gray-400 font-light">Prepare a secure presentation message for the IFY LAB team review.</p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+          <div className="bg-[#191713] border border-[#30271B] rounded-[2px] p-6 sm:p-9 lg:p-10">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label htmlFor="form-name" className="text-[10px] font-mono tracking-wider text-gray-400 uppercase">Your Name *</label>
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-[11px] font-medium tracking-[0.16em] uppercase text-[#C0B7A8]"
+                  >
+                    Name *
+                  </label>
                   <input
-                    id="form-name"
+                    id="contact-name"
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Director of Technology"
-                    className="w-full bg-neutral-950 border border-neutral-900 focus:border-gold-500/50 text-white rounded p-3 text-xs focus:outline-none transition-colors"
+                    placeholder="Your name"
+                    className="w-full min-h-[46px] bg-[#080807] border border-[#30271B] focus:border-[#D4AF70] text-[#F3EBDD] placeholder:text-[#777168] rounded-[2px] px-4 py-2.5 text-sm focus:outline-none transition-colors"
                   />
                 </div>
-                <div className="space-y-1">
-                  <label htmlFor="form-company" className="text-[10px] font-mono tracking-wider text-gray-400 uppercase">Company / Protocol</label>
-                  <input
-                    id="form-company"
-                    type="text"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="e.g. Decentralized Labs"
-                    className="w-full bg-neutral-950 border border-neutral-900 focus:border-gold-500/50 text-white rounded p-3 text-xs focus:outline-none transition-colors"
-                  />
-                </div>
-              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label htmlFor="form-email" className="text-[10px] font-mono tracking-wider text-gray-400 uppercase">Email Address *</label>
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-[11px] font-medium tracking-[0.16em] uppercase text-[#C0B7A8]"
+                  >
+                    Email Address *
+                  </label>
                   <input
-                    id="form-email"
+                    id="contact-email"
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="e.g. lead@protocol.io"
-                    className="w-full bg-neutral-950 border border-neutral-900 focus:border-gold-500/50 text-white rounded p-3 text-xs focus:outline-none transition-colors"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label htmlFor="form-phone" className="text-[10px] font-mono tracking-wider text-gray-400 uppercase">Phone Number (Optional)</label>
-                  <input
-                    id="form-phone"
-                    type="tel"
-                    value={formData.phone || ''}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="e.g. +1 (555) 000-0000"
-                    className="w-full bg-neutral-950 border border-neutral-900 focus:border-gold-500/50 text-white rounded p-3 text-xs focus:outline-none transition-colors"
+                    placeholder="you@example.com"
+                    className="w-full min-h-[46px] bg-[#080807] border border-[#30271B] focus:border-[#D4AF70] text-[#F3EBDD] placeholder:text-[#777168] rounded-[2px] px-4 py-2.5 text-sm focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label htmlFor="form-subject" className="text-[10px] font-mono tracking-wider text-gray-400 uppercase">Subject *</label>
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-subject"
+                  className="block text-[11px] font-medium tracking-[0.16em] uppercase text-[#C0B7A8]"
+                >
+                  Subject *
+                </label>
                 <input
-                  id="form-subject"
+                  id="contact-subject"
                   type="text"
                   required
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  placeholder="e.g. Strategic Technology & Analytics Integration"
-                  className="w-full bg-neutral-950 border border-neutral-900 focus:border-gold-500/50 text-white rounded p-3 text-xs focus:outline-none transition-colors"
+                  placeholder="What would you like to discuss?"
+                  className="w-full min-h-[46px] bg-[#080807] border border-[#30271B] focus:border-[#D4AF70] text-[#F3EBDD] placeholder:text-[#777168] rounded-[2px] px-4 py-2.5 text-sm focus:outline-none transition-colors"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label htmlFor="form-message" className="text-[10px] font-mono tracking-wider text-gray-400 uppercase">Message Body *</label>
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-[11px] font-medium tracking-[0.16em] uppercase text-[#C0B7A8]"
+                >
+                  Message *
+                </label>
                 <textarea
-                  id="form-message"
+                  id="contact-message"
                   required
-                  rows={4}
+                  rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Draft your proposal, security inquiry, or strategic integration outline..."
-                  className="w-full bg-neutral-950 border border-neutral-900 focus:border-gold-500/50 text-white rounded p-3 text-xs focus:outline-none transition-colors resize-none"
+                  placeholder="Write your message..."
+                  className="w-full bg-[#080807] border border-[#30271B] focus:border-[#D4AF70] text-[#F3EBDD] placeholder:text-[#777168] rounded-[2px] px-4 py-3 text-sm focus:outline-none transition-colors resize-none"
                 />
               </div>
 
               {error && (
-                <div id="contact-form-error" className="p-3 bg-red-950/20 border border-red-500/30 text-red-200 text-xs rounded font-light flex items-start gap-2.5 mt-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0 animate-pulse" />
+                <div
+                  role="alert"
+                  className="p-3.5 rounded-[2px] bg-red-950/35 border border-red-500/40 text-red-200 text-xs sm:text-sm flex items-start gap-2.5"
+                >
+                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-semibold font-mono text-[10px] text-red-400 uppercase tracking-wider block mb-0.5">DISPATCH ERROR</span>
-                    {error}
+                    <span className="font-semibold text-red-300 block mb-0.5">
+                      Unable to send message
+                    </span>
+                    <span>{error}</span>
+                  </div>
+                </div>
+              )}
+
+              {isSuccess && (
+                <div
+                  role="status"
+                  className="p-3.5 rounded-[2px] bg-[#D4AF70]/10 border border-[#D4AF70]/45 text-[#F3EBDD] text-xs sm:text-sm flex items-start gap-2.5"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF70] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-semibold block mb-0.5">Message sent</span>
+                    <span className="text-[#C0B7A8]">
+                      Thank you! Your message has been sent successfully.
+                    </span>
                   </div>
                 </div>
               )}
 
               <button
-                id="form-submit-btn"
                 type="submit"
                 disabled={isLoading}
-                className={`w-full py-3 text-xs font-mono font-semibold tracking-widest rounded flex items-center justify-center gap-2 transition-all duration-300 mt-4 cursor-pointer ${
-                  isLoading 
-                    ? 'bg-neutral-900 text-gray-500 border border-neutral-950 cursor-not-allowed' 
-                    : 'bg-white hover:bg-gold-400 hover:text-black text-black gold-hover-glow'
+                className={`w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-[2px] text-xs font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF70] ${
+                  isLoading
+                    ? 'bg-[#12110E] text-[#777168] border border-[#30271B] cursor-not-allowed'
+                    : 'bg-transparent hover:bg-[#D4AF70] text-[#E8D4AA] hover:text-[#080807] border border-[#D4AF70]/70 hover:border-[#D4AF70] cursor-pointer'
                 }`}
               >
                 {isLoading ? (
                   <>
-                    DISPATCHING... <span className="w-3.5 h-3.5 border-2 border-gold-400 border-t-transparent rounded-full animate-spin" />
+                    <span>Sending...</span>
+                    <span className="w-4 h-4 border-2 border-[#D4AF70] border-t-transparent rounded-full animate-spin" />
                   </>
                 ) : (
                   <>
-                    DISPATCH INQUIRY <Send className="w-3.5 h-3.5" />
+                    <span>Send Message</span>
+                    <Send className="w-3.5 h-3.5" />
                   </>
                 )}
               </button>
-
             </form>
-
           </div>
         </div>
-
       </div>
-
-      {/* Confirmation Modal (Presentation Feedback) */}
-      {showToast && (
-        <div id="contact-presentation-modal" className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#0C0D11] border border-gold-500/30 p-5 sm:p-8 rounded-2xl max-w-md w-full relative space-y-6 shadow-2xl">
-            
-            <button
-              id="close-modal-btn"
-              onClick={closeToast}
-              className="absolute top-4 right-4 p-1.5 text-gray-400 hover:text-white bg-neutral-950 rounded-full border border-neutral-900"
-              aria-label="Close Modal"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="w-12 h-12 bg-gold-500/10 border border-gold-500/30 text-gold-400 rounded-full flex items-center justify-center mx-auto shrink-0">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-
-            <div className="text-center space-y-2">
-              <h4 className="font-display font-semibold text-lg text-white">Inquiry Dispatched</h4>
-              <p className="text-sm text-gold-300 font-medium">
-                Thank you! Your message has been sent successfully.
-              </p>
-              <p className="text-xs text-gray-400 leading-relaxed font-light pt-1">
-                Your inquiry has been routed to the studio team via <strong className="text-white font-medium">support@ifylab.xyz</strong>.
-              </p>
-            </div>
-
-            <button
-              id="close-modal-footer-btn"
-              onClick={closeToast}
-              className="w-full py-2.5 text-center text-xs font-mono font-medium tracking-wider text-gray-400 hover:text-white border-t border-neutral-900 transition-colors pt-4 mt-2"
-            >
-              DISMISS NOTICE
-            </button>
-
-          </div>
-        </div>
-      )}
-
     </section>
   );
 }

@@ -1,74 +1,63 @@
-import { TabId } from '../types';
-import { PROJECTS, STUDIO_INFO } from '../data';
-import { ArrowUp, Globe } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
+import { FOOTER_NAV_ITEMS, PERSONAL_IDENTITY } from '../data';
+import { NavSectionId } from '../types';
 
 interface FooterProps {
-  setActiveTab: (tab: TabId) => void;
+  onNavigate: (id: NavSectionId) => void;
 }
 
-export default function Footer({ setActiveTab }: FooterProps) {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+export default function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer id="app-footer" className="bg-[#07080B] border-t border-neutral-900/50 py-10 sm:py-12 px-4 sm:px-6 mt-16 w-full max-w-full overflow-hidden">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 min-w-0">
-        
-        {/* Brand Block */}
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-neutral-950 border border-neutral-800 p-1 flex items-center justify-center shrink-0">
-            <img
-              src={STUDIO_INFO.logoUrl}
-              alt="IFY LAB"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-contain rounded-full"
-            />
-          </div>
-          <div className="flex flex-col items-center md:items-start text-center md:text-left">
-            <span 
-              onClick={() => setActiveTab('overview')}
-              className="font-display font-bold text-base tracking-wider text-white hover:text-gold-300 transition-colors uppercase cursor-pointer"
+    <footer className="border-t border-[#30271B] bg-[#080807] py-14 px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto flex flex-col gap-10">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              className="font-display font-medium text-base tracking-[0.22em] text-[#F3EBDD] hover:text-[#D4AF70] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF70] rounded-[2px]"
             >
-              IFY LAB
-            </span>
-            <span className="text-[9px] tracking-[0.25em] font-mono text-gold-500 uppercase mt-0.5">
-              Creative Technology & Innovation Studio
-            </span>
+              {PERSONAL_IDENTITY.wordmark}
+            </button>
+            <p className="font-display italic text-base text-[#C0B7A8]">
+              {PERSONAL_IDENTITY.tagline}
+            </p>
           </div>
-        </div>
 
-        {/* Minimal Portals (Ecosystem Portal Links Only) */}
-        <div className="flex flex-wrap items-center justify-center gap-6">
-          {PROJECTS.map((project) => (
+          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-6 sm:gap-8">
+            {FOOTER_NAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className="text-xs font-medium tracking-[0.08em] text-[#A9A195] hover:text-[#D4AF70] transition-colors whitespace-nowrap cursor-pointer"
+              >
+                {item.label}
+              </button>
+            ))}
             <a
-              key={project.id}
-              href={project.website}
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs font-mono tracking-widest text-gray-500 hover:text-gold-300 transition-colors flex items-center gap-1.5"
+              href={`mailto:${PERSONAL_IDENTITY.contactEmail}`}
+              className="text-xs font-medium tracking-[0.04em] text-[#E8D4AA] hover:text-[#D4AF70] transition-colors whitespace-nowrap"
             >
-              <Globe className="w-3.5 h-3.5 text-gold-500/60" />
-              {project.name.toUpperCase()}
+              {PERSONAL_IDENTITY.contactEmail}
             </a>
-          ))}
+          </nav>
         </div>
 
-        {/* Return to top or Meta */}
-        <div className="flex items-center gap-4">
-          <span className="text-[10px] font-mono text-gray-600">
-            © {new Date().getFullYear()} ALL RIGHTS RESERVED
+        <div className="pt-8 border-t border-[#30271B]/70 flex items-center justify-between gap-4">
+          <span className="text-xs text-[#777168] tracking-[0.06em] tabular-nums">
+            © {new Date().getFullYear()} {PERSONAL_IDENTITY.wordmark}. All rights reserved.
           </span>
+
           <button
-            id="scroll-to-top-btn"
-            onClick={scrollToTop}
-            className="p-2 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-gold-400 hover:text-gold-300 rounded-lg transition-colors cursor-pointer"
-            aria-label="Scroll to top"
+            type="button"
+            onClick={() => onNavigate('home')}
+            aria-label="Back to top"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[2px] border border-[#30271B] bg-[#12110E] hover:border-[#D4AF70] text-[#A9A195] hover:text-[#D4AF70] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF70]"
           >
             <ArrowUp className="w-4 h-4" />
           </button>
         </div>
-
       </div>
     </footer>
   );

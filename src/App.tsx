@@ -1,53 +1,87 @@
-import { useState, useEffect } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import Header from './components/Header';
-import Overview from './components/Overview';
-import Projects from './components/Projects';
-import Leadership from './components/Leadership';
+import { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Journey from './components/Journey';
+import Interests from './components/Interests';
+import Philosophy from './components/Philosophy';
+import Vision from './components/Vision';
+import Notes from './components/Notes';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { TabId } from './types';
+import { NavSectionId } from './types';
+
+const SECTION_IDS: NavSectionId[] = ['home', 'about', 'journey', 'interests', 'philosophy', 'contact'];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const [activeSection, setActiveSection] = useState<NavSectionId>('home');
 
-  // Smooth scroll back to top when active tab changes (multi-page feel)
+  const navigateToSection = (id: NavSectionId) => {
+    setActiveSection(id);
+    if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const el = document.getElementById(id);
+    if (el) {
+      const headerOffset = 72;
+      const elementTop = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: Math.max(0, elementTop - headerOffset),
+        behavior: 'smooth',
+      });
+    }
+  };
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeTab]);
+    const observers: IntersectionObserver[] = [];
+
+    SECTION_IDS.forEach((id) => {
+      const element = document.getElementById(id);
+      if (!element) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSection(id);
+            }
+          });
+        },
+        {
+          rootMargin: '-30% 0px -55% 0px',
+          threshold: 0.01,
+        }
+      );
+
+      observer.observe(element);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0C10] text-gray-100 flex flex-col selection:bg-gold-500/20 selection:text-gold-200 overflow-x-hidden w-full max-w-full relative">
-      
-      {/* Background Decorative Mesh Gradients (Luxury corporate matte black/gold theme) */}
-      <div className="absolute top-0 left-0 right-0 h-[600px] bg-gradient-to-b from-amber-500/5 via-transparent to-transparent pointer-events-none z-0 overflow-hidden" />
-      <div className="absolute top-[20%] left-[-10%] sm:left-[-20%] w-[80%] sm:w-[60%] h-[60%] bg-gold-600/2 rounded-full blur-[140px] pointer-events-none z-0 overflow-hidden max-w-full" />
-      <div className="absolute bottom-[20%] right-[-10%] sm:right-[-20%] w-[80%] sm:w-[60%] h-[60%] bg-amber-700/2 rounded-full blur-[140px] pointer-events-none z-0 overflow-hidden max-w-full" />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#080807] text-[#A9A195] flex flex-col">
+        <Navbar activeSection={activeSection} onNavigate={navigateToSection} />
 
-      {/* Main Orchestrator Header */}
-      <Header activeTab={activeTab} setActiveTab={setActiveTab} />
+        <main className="flex-grow">
+          <Hero onNavigate={navigateToSection} />
+          <About />
+          <Journey />
+          <Interests />
+          <Philosophy />
+          <Vision />
+          <Notes />
+          <Contact />
+        </main>
 
-      {/* Active Component Wrapper with Transitions */}
-      <main className="flex-grow z-10">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="w-full"
-          >
-            {activeTab === 'overview' && <Overview setActiveTab={setActiveTab} />}
-            {activeTab === 'projects' && <Projects />}
-            {activeTab === 'leadership' && <Leadership />}
-            {activeTab === 'contact' && <Contact />}
-          </motion.div>
-        </AnimatePresence>
-      </main>
-
-      {/* Persistent Elegant Footer */}
-      <Footer setActiveTab={setActiveTab} />
-    </div>
+        <Footer onNavigate={navigateToSection} />
+      </div>
+    </MotionConfig>
   );
 }
