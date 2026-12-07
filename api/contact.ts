@@ -57,6 +57,9 @@ export default async function handler(req: any, res: any) {
     if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return res.status(400).json({ error: "A valid email address is required." });
     }
+    if (!subject || typeof subject !== 'string' || subject.trim() === '') {
+      return res.status(400).json({ error: "Subject is required." });
+    }
     if (!message || typeof message !== 'string' || message.trim() === '') {
       return res.status(400).json({ error: "Message body is required." });
     }

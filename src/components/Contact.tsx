@@ -17,13 +17,42 @@ export default function Contact() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const updateField = (field: keyof ContactFormData, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (isSuccess) setIsSuccess(false);
+    if (error) setError(null);
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (isLoading) return;
 
-    setIsLoading(true);
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedSubject = formData.subject.trim();
+    const trimmedMessage = formData.message.trim();
+
     setError(null);
     setIsSuccess(false);
+
+    if (!trimmedName) {
+      setError('Name is required.');
+      return;
+    }
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (!trimmedSubject) {
+      setError('Subject is required.');
+      return;
+    }
+    if (!trimmedMessage) {
+      setError('Message is required.');
+      return;
+    }
+
+    setIsLoading(true);
 
     try {
       const response = await fetch('/api/contact', {
@@ -31,19 +60,23 @@ export default function Contact() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+        }),
       });
 
-      let data: { error?: string } = {};
-      const contentType = response.headers.get('content-type');
-      if (contentType && contentType.includes('application/json')) {
-        data = await response.json();
-      } else {
-        const text = await response.text();
-        data = { error: text || `Server returned status code ${response.status}` };
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(`Unable to process your request right now (HTTP ${response.status}).`);
       }
 
-      if (!response.ok) {
+      const data: { success?: boolean; error?: string } = await response.json();
+
+      if (!response.ok || data.success !== true) {
         throw new Error(data.error || 'Unable to send your message right now.');
       }
 
@@ -57,6 +90,7 @@ export default function Contact() {
         message: '',
       });
     } catch (err: unknown) {
+      setIsSuccess(false);
       const message =
         err instanceof Error ? err.message : 'An unexpected error occurred. Please try again.';
       setError(message);
@@ -124,7 +158,7 @@ export default function Contact() {
         {/* RIGHT COLUMN: Direct Message Form */}
         <div className="lg:col-span-7">
           <div className="bg-[#191713] border border-[#30271B] rounded-[2px] p-6 sm:p-9 lg:p-10">
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label
@@ -138,7 +172,7 @@ export default function Contact() {
                     type="text"
                     required
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) => updateField('name', e.target.value)}
                     placeholder="Your name"
                     className="w-full min-h-[46px] bg-[#080807] border border-[#30271B] focus:border-[#D4AF70] text-[#F3EBDD] placeholder:text-[#777168] rounded-[2px] px-4 py-2.5 text-sm focus:outline-none transition-colors"
                   />
@@ -156,7 +190,7 @@ export default function Contact() {
                     type="email"
                     required
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) => updateField('email', e.target.value)}
                     placeholder="you@example.com"
                     className="w-full min-h-[46px] bg-[#080807] border border-[#30271B] focus:border-[#D4AF70] text-[#F3EBDD] placeholder:text-[#777168] rounded-[2px] px-4 py-2.5 text-sm focus:outline-none transition-colors"
                   />
@@ -175,7 +209,7 @@ export default function Contact() {
                   type="text"
                   required
                   value={formData.subject}
-                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  onChange={(e) => updateField('subject', e.target.value)}
                   placeholder="What would you like to discuss?"
                   className="w-full min-h-[46px] bg-[#080807] border border-[#30271B] focus:border-[#D4AF70] text-[#F3EBDD] placeholder:text-[#777168] rounded-[2px] px-4 py-2.5 text-sm focus:outline-none transition-colors"
                 />
@@ -193,7 +227,7 @@ export default function Contact() {
                   required
                   rows={5}
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  onChange={(e) => updateField('message', e.target.value)}
                   placeholder="Write your message..."
                   className="w-full bg-[#080807] border border-[#30271B] focus:border-[#D4AF70] text-[#F3EBDD] placeholder:text-[#777168] rounded-[2px] px-4 py-3 text-sm focus:outline-none transition-colors resize-none"
                 />
