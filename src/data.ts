@@ -5,7 +5,7 @@ export const PERSONAL_IDENTITY = {
   tagline: 'A Life of Purpose. A Vision Beyond Limits.',
   heroIntro:
     "I'm an individual driven by curiosity, ambition, and a desire to explore new possibilities. I believe in continuous learning, independent thinking, and creating a meaningful future.",
-  contactEmail: 'Support@ifylab.xyz',
+  contactEmail: 'info@ifylab.xyz',
   contactPhone: '+2347079052105',
   portraitPath: '/assets/aistudio/lab_d54d6cbf.png',
   portraitAlt: 'Portrait of Ifeanyichukwu TC seated in a tailored black suit in a warm gold-lit studio',
@@ -64,7 +64,6 @@ export const ABOUT_SECTION = {
   intro:
     'From Agbor, Delta State, Nigeria — shaped by curiosity, personal discipline, faith, and a commitment to meaningful growth.',
   paragraphs: [
-    'My name is Ifeanyichukwu TC, and I am from Agbor, Delta State, Nigeria.',
     'I am an ambitious individual driven by curiosity, personal growth, and a passion for exploring new possibilities. I have a strong interest in technology, artificial intelligence, innovation, creativity, and entrepreneurship.',
     'I believe in continuous learning, independent thinking, and the importance of developing a meaningful purpose in life.',
     'My journey is one of growth, discovery, faith, and ambition. I value humility, persistence, and the courage to pursue ideas beyond conventional boundaries.',

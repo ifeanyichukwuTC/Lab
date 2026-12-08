@@ -15,7 +15,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="font-display font-medium text-base tracking-[0.22em] text-[#F3EBDD] hover:text-[#D4AF70] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF70] rounded-[2px]"
+              className="min-h-[44px] inline-flex items-center font-display font-medium text-base tracking-[0.22em] text-[#F3EBDD] hover:text-[#D4AF70] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF70] rounded-[2px]"
             >
               {PERSONAL_IDENTITY.wordmark}
             </button>
@@ -24,20 +24,23 @@ export default function Footer({ onNavigate }: FooterProps) {
             </p>
           </div>
 
-          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-6 sm:gap-8">
+          <nav
+            aria-label="Footer Navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:gap-8"
+          >
             {FOOTER_NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className="text-xs font-medium tracking-[0.08em] text-[#A9A195] hover:text-[#D4AF70] transition-colors whitespace-nowrap cursor-pointer"
+                className="min-h-[44px] inline-flex items-center text-xs font-medium tracking-[0.08em] text-[#A9A195] hover:text-[#D4AF70] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF70] rounded-[2px]"
               >
                 {item.label}
               </button>
             ))}
             <a
               href={`mailto:${PERSONAL_IDENTITY.contactEmail}`}
-              className="text-xs font-medium tracking-[0.04em] text-[#E8D4AA] hover:text-[#D4AF70] transition-colors whitespace-nowrap"
+              className="min-h-[44px] inline-flex items-center text-xs font-medium tracking-[0.04em] text-[#E8D4AA] hover:text-[#D4AF70] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF70] rounded-[2px]"
             >
               {PERSONAL_IDENTITY.contactEmail}
             </a>
@@ -53,7 +56,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             type="button"
             onClick={() => onNavigate('home')}
             aria-label="Back to top"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[2px] border border-[#30271B] bg-[#12110E] hover:border-[#D4AF70] text-[#A9A195] hover:text-[#D4AF70] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF70]"
+            className="min-w-[44px] min-h-[44px] shrink-0 flex items-center justify-center rounded-[2px] border border-[#30271B] bg-[#12110E] hover:border-[#D4AF70] text-[#A9A195] hover:text-[#D4AF70] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF70]"
           >
             <ArrowUp className="w-4 h-4" />
           </button>

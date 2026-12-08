@@ -77,7 +77,7 @@ export default async function handler(req: any, res: any) {
     }
 
     const resendApiKey = rawKey.trim().replace(/^["']|["']$/g, "");
-    let contactEmail = (process.env.CONTACT_EMAIL || "support@ifylab.xyz").trim().replace(/^["']|["']$/g, "");
+    let contactEmail = (process.env.CONTACT_EMAIL || "info@ifylab.xyz").trim().replace(/^["']|["']$/g, "");
 
     if (!resendApiKey || resendApiKey === "your_resend_api_key") {
       console.error("[SERVER ERROR] RESEND_API_KEY is empty or placeholder.");
